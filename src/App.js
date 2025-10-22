@@ -1,24 +1,48 @@
-import logo from './logo.svg';
 import './App.css';
+import Login from './Components/Login';
+import { Routes, BrowserRouter, Route } from 'react-router-dom';
+import AdminHome from './Components/AdminHome';
+import TeacherHome from './Components/TeacherHome';
+import StudentHome from './Components/StudentHome';
+import ProtectedRoute from "./Components/ProtectedRoute";
+import { AuthProvider } from './Context/AuthContext';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Login />} />
+
+          <Route
+            path="/adminHome"
+            element={
+              <ProtectedRoute allowedRoles={["Admin"]}>
+                <AdminHome />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/teacherHome"
+            element={
+              <ProtectedRoute allowedRoles={["Teacher"]}>
+                <TeacherHome />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/studentHome"
+            element={
+              <ProtectedRoute allowedRoles={["Student"]}>
+                <StudentHome />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
